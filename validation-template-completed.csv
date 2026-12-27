@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+V01,Normal input,output_y=1,output_y=1,PASS,validation_log.txt: V01
+V02,Missing or empty input,Reject; no output calculated,Rejected missing input_a; no output calculated,PASS,validation_log.txt: V02
+V03,Constraint violation,Reject non-binary input,Rejected input_a=2,PASS,validation_log.txt: V03

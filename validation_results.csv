@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+V01,"Normal input: reset=0, enable=1, input_a=1, input_b=1",Accepted; output_y=1,Accepted; output_y=1,PASS,validation_log.txt; normal case V01
+V02,Missing input: input_a is blank,Reject input; do not substitute a value or calculate output,Rejected: input_a is missing; output not calculated,PASS,validation_log.txt; missing-input case V02
+V03,Constraint violation: input_a=2 (allowed values are 0 or 1),Reject input as outside binary domain,Rejected: input_a=2 is outside the allowed binary domain,PASS,validation_log.txt; constraint case V03

@@ -1,42 +1,59 @@
 `timescale 1ns/1ps
+
 module tb_digital_controller;
-    reg clk = 0;
     reg reset, enable, input_a, input_b;
     wire output_y;
-    integer r, e, a, b, expected;
-    integer errors = 0;
+    integer errors;
 
-    digital_controller dut(
-        .clk(clk), .reset(reset), .enable(enable),
-        .input_a(input_a), .input_b(input_b), .output_y(output_y)
+    digital_controller dut (
+        .reset(reset),
+        .enable(enable),
+        .input_a(input_a),
+        .input_b(input_b),
+        .output_y(output_y)
     );
 
-    always #5 clk = ~clk;
+    task check_binary;
+        input expected;
+        input [8*40-1:0] label;
+        begin
+            #1;
+            if (output_y !== expected) begin
+                $display("FAIL: %0s expected=%b observed=%b", label, expected, output_y);
+                errors = errors + 1;
+            end else begin
+                $display("PASS: %0s expected=%b observed=%b", label, expected, output_y);
+            end
+        end
+    endtask
 
     initial begin
-        $display("reset enable A B | expected observed result");
-        for (r=0; r<=1; r=r+1)
-          for (e=0; e<=1; e=e+1)
-            for (a=0; a<=1; a=a+1)
-              for (b=0; b<=1; b=b+1) begin
-                @(negedge clk);
-                reset=r; enable=e; input_a=a; input_b=b;
-                expected = ((!r) && e && a && b);
-                @(posedge clk);
-                #1;
-                if (output_y !== expected) begin
-                    $display("%0d      %0d      %0d %0d | %0d        %0b        FAIL",
-                             r,e,a,b,expected,output_y);
-                    errors = errors + 1;
-                end else begin
-                    $display("%0d      %0d      %0d %0d | %0d        %0b        PASS",
-                             r,e,a,b,expected,output_y);
-                end
-              end
+        errors = 0;
+
+        // T01: Normal enabled case, all conditions satisfied.
+        reset=0; enable=1; input_a=1; input_b=1;
+        check_binary(1'b1, "T01 normal");
+
+        // T02: Missing input_a is represented as X. With the other
+        // conditions active, the output should remain unknown (X).
+        reset=0; enable=1; input_a=1'bx; input_b=1;
+        #1;
+        if (output_y !== 1'bx) begin
+            $display("FAIL: T02 missing input expected=x observed=%b", output_y);
+            errors = errors + 1;
+        end else begin
+            $display("PASS: T02 missing input expected=x observed=x");
+        end
+
+        // T03: Reset has priority and forces output low, even when
+        // enable and both data inputs are high.
+        reset=1; enable=1; input_a=1; input_b=1;
+        check_binary(1'b0, "T03 reset constraint");
+
         if (errors == 0)
-            $display("SUMMARY: PASS - all 16 combinations matched.");
+            $display("ALL TESTS PASSED");
         else
-            $display("SUMMARY: FAIL - %0d mismatch(es).", errors);
+            $display("TESTS FAILED: %0d error(s)", errors);
         $finish;
     end
 endmodule

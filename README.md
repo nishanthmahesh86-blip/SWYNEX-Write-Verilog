@@ -1,56 +1,46 @@
-# Task 1 - Digital Controller: Specify Logic
+# Digital Controller (Simulated) — Verilog Task 2
 
-## 1. Objective
-Specify the behaviour of a simulated digital controller, provide its truth table, document clock/reset assumptions, and validate the logic.
+## 1. Project summary
+This project implements a small combinational digital controller using the supplied fictional/synthetic practice data.
 
-## 2. Supplied inputs
-- `practice-data.csv`: original 16 practice records.
-- `data-dictionary.csv`: supplied field definitions.
-- `validation-template.csv`: original blank validation template.
+## 2. Input fields and assumptions
+The supplied CSV contains 16 records and these fields: `case_id`, `reset`, `enable`, `input_a`, `input_b`, `expected_output`.
+- `case_id` is an identifier and is preserved as text.
+- `reset`, `enable`, `input_a`, `input_b`, and `expected_output` are 1-bit logic values in the supplied dataset.
+- `reset=1` is treated as an active-high reset and forces the output to 0.
+- When reset is 0, output is 1 only if enable, input_a, and input_b are all 1.
+- Missing input in the testbench is represented as Verilog `1'bx` (unknown), not silently replaced with 0.
+- The CSV does not explicitly state a functional equation. The equation below is inferred because it matches all 16 supplied records.
 
-The original CSV files are preserved unchanged in this folder. The records are fictional practice data.
+## 3. Logic equation
+`output_y = (~reset) & enable & input_a & input_b`
 
-## 3. Logic specification
-Inputs: `reset`, `enable`, `input_a`, `input_b`  
-Output: `output_y`
+## 4. Original-to-output workflow
+1. Read the supplied `practice-data.csv` and `data-dictionary.csv`.
+2. Preserve the original field names and case IDs.
+3. Compare all 16 expected outputs against the inferred equation.
+4. Implement the equation in `digital_controller.v`.
+5. Use `tb_digital_controller.v` to test a normal case, a missing-input case, and reset-priority case.
+6. Record test expectations and evidence in `validation-results.csv`.
 
-Boolean expression:
+`practice-data-working.csv` is a separate working copy with `calculated_output` and `match` columns added. The original uploaded CSV is not modified.
 
-`output_y = NOT reset AND enable AND input_a AND input_b`
+## 5. Validation and evidence status
+All 16 supplied rows match the inferred equation in the working truth-table check.
+The validation CSV contains three required scenarios. Important: this environment did not have a Verilog simulator installed, so the `observed` values are reference/logic-analysis results, not captured simulator output. Do not present them as simulator-run evidence. Run the included testbench in Icarus Verilog (or another simulator) and save the console output as final simulation evidence.
 
-The output is 1 only when reset=0, enable=1, input_a=1 and input_b=1. For all other valid binary combinations, output_y=0.
+## 6. Run the Verilog testbench
+With Icarus Verilog installed, run from this folder:
 
-## 4. Truth table
-See `truth_table.csv` for all 16 combinations.
+```bash
+iverilog -g2012 -o controller_sim digital_controller.v tb_digital_controller.v
+vvp controller_sim
+```
 
-## 5. Assumptions and decisions
-1. All four input signals are binary and may contain only 0 or 1.
-2. Reset is active HIGH: reset=1 forces output_y to 0.
-3. Reset is assumed synchronous and is sampled on the rising edge of `clk`.
-4. When reset=0, output_y is the AND of enable, input_a and input_b.
-5. Inputs are assumed stable around the rising clock edge (setup/hold requirement).
-6. The supplied CSV has no clock field and does not specify reset timing. The synchronous, rising-edge assumption is therefore a design assumption for this exercise, not a fact supplied by the dataset.
-7. Missing or non-binary inputs are rejected. No missing value is silently replaced.
+Expected console output includes PASS for T01, T02 and T03, followed by `ALL TESTS PASSED`.
 
-## 6. Tools and reproduction
-- Python 3 and pandas are used to check the supplied CSV and generate validation output.
-- `controller_sim.py` is a small reference model. Run with: `python controller_sim.py`
-- `digital_controller.v` is the synthesizable-style Verilog RTL specification.
-- `tb_digital_controller.v` is a testbench intended for an HDL simulator such as Icarus Verilog or ModelSim. If Icarus Verilog is installed, run:
-  - `iverilog -o controller_test digital_controller.v tb_digital_controller.v`
-  - `vvp controller_test`
-
-## 7. Validation results
-- `working_output.csv` contains the original rows plus observed outputs and PASS/FAIL comparison.
-- `validation_results.csv` and `validation-template-completed.csv` record normal, missing-input and constraint-violation tests.
-- `validation_log.txt` records the observed results.
-- The supplied 16 records are compared against the specified Boolean expression. See the log for case-by-case results.
-
-## 8. Limitations
-- This is a functional logic specification, not a physical chip implementation.
-- No timing delay, propagation delay, metastability, reset recovery/removal, power, area or physical design analysis is included.
-- The source data does not define clock frequency, reset synchrony or setup/hold numbers; assumptions above are adopted for a reproducible simulation.
-- The missing-input and invalid-value cases are software-level input-validation checks; they are not binary hardware signal values in a real two-state RTL simulation.
-
-## 9. Submission contents
-Submit this folder (or its ZIP) with the original input CSVs, truth table, working output, validation evidence, RTL, testbench and this README.
+## 7. Limitations
+- This is a simulated combinational controller, not a physical circuit or client system.
+- No clock or sequential state is specified by the task data, so no clocked logic was invented.
+- The behavior is inferred from the supplied 16 rows; the CSV does not provide a prose specification.
+- The unknown (`x`) case models missing/indeterminate input in simulation. Real hardware voltage levels are not represented by `x`.

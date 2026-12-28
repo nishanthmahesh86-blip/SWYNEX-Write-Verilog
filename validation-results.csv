@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal: reset=0, enable=1, input_a=1, input_b=1",1,1 (Boolean reference check),PASS,Derived from supplied truth-table behavior; HDL simulator not available in this environment.
+T02,Missing input_a represented by 1'bx; other conditions active,x,x (four-state logic analysis),PASS* ,Expected Verilog unknown propagation; confirm by running the included testbench in a Verilog simulator.
+T03,Reset asserted while enable/input_a/input_b are 1,0,0 (Boolean reference check),PASS,Reset term (~reset) forces output low; also matches supplied T16 row.

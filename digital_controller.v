@@ -1,18 +1,12 @@
-// Digital Controller - Task 1
-// Assumption: synchronous active-HIGH reset, sampled on posedge clk.
-// Enable, input_a and input_b must be stable around the sampling edge.
+// Digital Controller - simulated practice project
+// Function inferred from the 16 supplied synthetic practice records:
+// output = NOT reset AND enable AND input_a AND input_b
 module digital_controller (
-    input  wire clk,
     input  wire reset,
     input  wire enable,
     input  wire input_a,
     input  wire input_b,
-    output reg  output_y
+    output wire output_y
 );
-    always @(posedge clk) begin
-        if (reset)
-            output_y <= 1'b0;
-        else
-            output_y <= enable & input_a & input_b;
-    end
+    assign output_y = (~reset) & enable & input_a & input_b;
 endmodule

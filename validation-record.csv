@@ -1,0 +1,20 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T02,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T03,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T04,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T05,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T06,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T07,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T08,Supplied practice row,1,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T09,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T10,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T11,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T12,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T13,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T14,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T15,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+T16,Supplied practice row,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+SYN_MISSING,Synthetic unknown/missing input (input_b=X),X,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+SYN_HIGH_Z,Synthetic high-impedance input (input_b=Z),X,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
+SYN_RESET,Synthetic constraint case: reset asserted,0,PENDING_SIMULATION,NOT_RUN,Capture simulator console after running testbench.v
